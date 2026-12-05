@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio Digital - Ingrid Guillen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0f0c29;--bg2:#302b63;--bg3:#24243e;--accent:#ff6ec4;--accent2:#7873f5;--accent3:#4ade80;--text:#f5f5f7;--muted:#b8b8c8;--card:rgba(255,255,255,0.08);--border:rgba(255,255,255,0.15)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;color:var(--text);background:linear-gradient(135deg,var(--bg),var(--bg2),var(--bg3));background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+body.cover-open, body.lock-scroll{overflow:hidden}
+  #cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 3rem;background:radial-gradient(circle at 20% 20%,rgba(255,110,196,.25),transparent 40%),radial-gradient(circle at 80% 70%,rgba(120,115,245,.3),transparent 45%),linear-gradient(135deg,var(--bg),var(--bg2),var(--bg3));z-index:100;transition:opacity .8s ease,transform .8s ease;overflow:hidden}
+  #cover.hide{opacity:0;transform:scale(1.05);pointer-events:none}
+  .corner-logo{position:absolute;top:2rem;height:200px;max-width:200px;object-fit:contain;padding:0.5rem;z-index:10}
+  .corner-left{left:2rem}
+  .corner-right{right:2rem}
+  .cover-badge{display:inline-block;padding:.4rem 1rem;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--border);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:1rem;margin-bottom:1.5rem;backdrop-filter:blur(6px)}
+  .cover-title{font-size:clamp(2.4rem,7vw,5rem);font-weight:800;line-height:1.25;padding-bottom:.15em;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1rem}
+
+  .cover-info{text-align:left;background:rgba(255,255,255,.08);border:1px solid var(--border);border-radius:16px;padding:1.5rem 2rem;margin-bottom:1.5rem;backdrop-filter:blur(8px);min-width:300px}
+  .cover-info p{margin:.4rem 0;font-size:1rem;color:var(--text)}
+  .cover-info strong{color:var(--accent)}
+  .cover-btn{padding:1rem 2.4rem;border:none;border-radius:999px;font-size:1.05rem;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 10px 40px rgba(255,110,196,.35);transition:transform .2s ease,box-shadow .2s ease}
+  .cover-btn:hover{transform:translateY(-3px);box-shadow:0 16px 45px rgba(255,110,196,.5)}
+  .cover-hint{margin-top:1rem;font-size:.85rem;color:var(--muted)}
+  
+  nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;background:rgba(15,12,41,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .logo{font-weight:800;font-size:1.2rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:.5rem;flex-wrap:wrap}
+  .nav-links button{background:transparent;border:1px solid var(--border);color:var(--text);padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;font-family:inherit;transition:all .2s ease}
+  .nav-links button:hover,.nav-links button.active{background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent}
+  
+  main{max-width:1100px;margin:0 auto;padding:3rem 1.5rem 5rem}
+  
+  section{margin-bottom:4rem;scroll-margin-top:80px}
+  .section-title{font-size:2rem;font-weight:700;margin-bottom:1.5rem;display:flex;align-items:center;gap:.7rem}
+  .section-title .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--accent),var(--accent3))}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+  .card{text-align:justify;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.6rem;backdrop-filter:blur(8px);transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .card h3{font-size:1.2rem;margin-bottom:0.5rem}
+  .card p{color:var(--muted);font-size:.95rem;line-height:1.5;margin-bottom: 1rem;}
+  .card li{color:var(--muted);font-size:.95rem;line-height:1.5;margin-bottom: 1rem;}
+  .tag{display:inline-block;margin-top:.8rem;padding:.25rem .7rem;border-radius:999px;font-size:.75rem;background:rgba(255,110,196,.15);color:var(--accent)}
+  .pdf-card{cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+  .pdf-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .pdf-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:200;align-items:center;justify-content:center;padding:2rem}
+  .pdf-modal.show{display:flex}
+  .pdf-modal-content{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:1rem 1.5rem 1.5rem;max-width:1000px;width:90%;max-height:95vh;display:flex;flex-direction:column;position:relative}
+  .pdf-modal-content h3{margin-bottom:.5rem;color:var(--accent);font-size:1.1rem}
+  .pdf-modal-close{position:absolute;top:.5rem;right:.5rem;background:rgba(255,255,255,.15);border:1px solid var(--border);color:var(--text);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;line-height:1;z-index:10}
+  .pdf-modal-close:hover{background:var(--accent);color:#fff}
+  .pdf-frame{width:100%;height:82vh;border:none;border-radius:12px;background:#1a1a2e}
+  
+  footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
+  @media (max-width:600px){
+    #cover{padding:2rem 1rem;overflow:hidden}
+    nav{padding:.2rem 1rem}
+    main{padding:2rem 1rem 4rem}
+    .corner-left{height:70px;max-width:140px;top:1rem;left:1rem;padding:0.25rem}
+    .corner-right{height:70px;max-width:140px;top:1rem;right:1rem;padding:0.25rem}
+    .cover-info{min-width:auto;width:100%;padding:1.2rem 1.5rem}
+    .cover-title{font-size:clamp(2rem,10vw,3.2rem);line-height:1.2}
+  }
+  :root {
+    --color-bg1: rgb(40, 0, 60);
+    --color-bg2: rgb(0, 8, 40);
+    --color1: 60, 80, 180;
+    --color2: 120, 40, 180;
+    --color3: 60, 140, 180;
+    --color4: 120, 40, 60;
+    --color5: 100, 100, 40;
+    --color-interactive: 80, 60, 160;
+    --circle-size: 80%;
+    --blending: hard-light;
+  }
+  @keyframes moveInCircle { 0% { transform: rotate(0deg); } 50% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+  @keyframes moveVertical { 0% { transform: translateY(-50%); } 50% { transform: translateY(50%); } 100% { transform: translateY(-50%); } }
+  @keyframes moveHorizontal { 0% { transform: translateX(-50%) translateY(-10%); } 50% { transform: translateX(50%) translateY(10%); } 100% { transform: translateX(-50%) translateY(-10%); } }
+  .gradient-bg { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(40deg, var(--color-bg1), var(--color-bg2)); z-index: 0; }
+  .gradient-bg svg { position: absolute; top:0; left:0; width:0; height:0; }
+  .gradient-bg .gradients-container { filter: url(#goo) blur(40px); width: 100%; height: 100%; }
+  .gradient-bg .g1, .gradient-bg .g2, .gradient-bg .g3, .gradient-bg .g4, .gradient-bg .g5, .gradient-bg .interactive { position: absolute; mix-blend-mode: var(--blending); }
+  .gradient-bg .g1 { background: radial-gradient(circle at center, rgba(var(--color1), 0.5) 0, rgba(var(--color1), 0) 50%) no-repeat; width: var(--circle-size); height: var(--circle-size); top: calc(50% - var(--circle-size) / 2); left: calc(50% - var(--circle-size) / 2); transform-origin: center center; animation: moveVertical 30s ease infinite; opacity: 1; }
+  .gradient-bg .g2 { background: radial-gradient(circle at center, rgba(var(--color2), 0.5) 0, rgba(var(--color2), 0) 50%) no-repeat; width: var(--circle-size); height: var(--circle-size); top: calc(50% - var(--circle-size) / 2); left: calc(50% - var(--circle-size) / 2); transform-origin: calc(50% - 400px); animation: moveInCircle 20s reverse infinite; opacity: 1; }
+  .gradient-bg .g3 { background: radial-gradient(circle at center, rgba(var(--color3), 0.5) 0, rgba(var(--color3), 0) 50%) no-repeat; width: var(--circle-size); height: var(--circle-size); top: calc(50% - var(--circle-size) / 2 + 200px); left: calc(50% - var(--circle-size) / 2 - 500px); transform-origin: calc(50% + 400px); animation: moveInCircle 40s linear infinite; opacity: 1; }
+  .gradient-bg .g4 { background: radial-gradient(circle at center, rgba(var(--color4), 0.5) 0, rgba(var(--color4), 0) 50%) no-repeat; width: var(--circle-size); height: var(--circle-size); top: calc(50% - var(--circle-size) / 2); left: calc(50% - var(--circle-size) / 2); transform-origin: calc(50% - 200px); animation: moveHorizontal 40s ease infinite; opacity: 0.7; }
+  .gradient-bg .g5 { background: radial-gradient(circle at center, rgba(var(--color5), 0.5) 0, rgba(var(--color5), 0) 50%) no-repeat; width: calc(var(--circle-size) * 2); height: calc(var(--circle-size) * 2); top: calc(50% - var(--circle-size)); left: calc(50% - var(--circle-size)); transform-origin: calc(50% - 800px) calc(50% + 200px); animation: moveInCircle 20s ease infinite; opacity: 1; }
+  .gradient-bg .interactive { background: radial-gradient(circle at center, rgba(var(--color-interactive), 0.5) 0, rgba(var(--color-interactive), 0) 50%) no-repeat; width: 100%; height: 100%; top: -50%; left: -50%; opacity: 0.7; }
+  /* Ensure cover content stays above gradient */
+  #cover > *:not(.gradient-bg):not(.corner-logo) { position: relative; z-index: 1; }
+</style>
+</head>
+
+<body>
+
+<div id="cover">
+  <div class="gradient-bg">
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="goo">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo" />
+          <feBlend in="SourceGraphic" in2="goo" />
+        </filter>
+      </defs>
+    </svg>
+    <div class="gradients-container">
+      <div class="g1"></div>
+      <div class="g2"></div>
+      <div class="g3"></div>
+      <div class="g4"></div>
+      <div class="g5"></div>
+      <div class="interactive"></div>
+    </div>
+  </div>
+
+  <img src="Assets/Logos/Logo UTP.png" alt="Logo UTP" class="corner-logo corner-left" onerror="this.style.display='none'">
+  <img src="Assets/Logos/Logo FISC.png" alt="Logo FISC" class="corner-logo corner-right" onerror="this.style.display='none'">
+  <span class="cover-badge">Portafolio Digital</span>
+  <h1 class="cover-title">Hola, soy<br>Gaspar Guillen</h1>
+  <h2 style="font-size:1.4rem;font-weight:600;margin-bottom:1.2rem;color:var(--accent)">Portafolio Digital: Lenguaje de Programación II</h2>
+  <div class="cover-info">
+    <p><strong>Cédula:</strong> 8-1043-2158</p>
+    <p><strong>Correo electrónico:</strong> 3sgb12@gmail.com</p>
+    <p><strong>Teléfono:</strong> +507 6995-0627</p>
+    <p><strong>Profesor:</strong> Pablo Fuller</p>
+    <p><strong>Fecha de entrega:</strong> 5 de diciembre – 2026</p>
+  </div>
+  <button class="cover-btn" onclick="enterSite()">Entrar al portafolio</button>
+  <p class="cover-hint">Haz clic en “Entrar al portafolio” para comenzar</p>
+  </div>
+
+  <nav>
+  <div class="logo">Gaspar Guillen</div>
+  <div class="nav-links">
+    <button onclick="goTo('Descripción')" class="active" data-sec="Descripción">Descripción</button>
+    <button onclick="goTo('Sobre Mí')" class="active" data-sec="Sobre Mí">Sobre Mí</button>
+    <button onclick="goTo('Asignaciones')" data-sec="Asignaciones">Asignaciones</button>
+    <button onclick="goTo('Materiales')" data-sec="Materiales">Materiales</button>
+    <button onclick="goTo('Conclusión')" data-sec="Conclusión">Conclusión</button>
+  </div>
+  </nav>
+
+<main>
+  <section id="Descripción">
+    <h2 class="section-title"><span class="dot"></span>Descripción del Curso</h2>
+  
+    <div class="card">
+      <h3>Descripción del Curso Lenguaje de Programación II</h3>
+      <p>
+        Lenguajes de Programación II es una materia enfocada en el desarrollo de software con Java mediante la programación
+        orientada a objetos. Su propósito es que el estudiante pase de escribir programas sencillos a construir aplicaciones
+        organizadas, capaces de resolver necesidades reales y de conectarse con una base de datos.
+      </p>
+
+      <p>
+        El curso inició con la preparación del entorno de desarrollo, mediante la instalación y el uso del JDK e IntelliJ IDEA.
+        Luego se abordaron los fundamentos de la programación orientada a objetos, como las clases, los objetos, los atributos,
+        los constructores, los métodos, los paquetes y el encapsulamiento. También se estudiaron las estructuras de control y
+        los arreglos para tomar decisiones, repetir procesos y manejar conjuntos de datos
+      </p>  
+
+      <p>
+        Más adelante se trabajó el desarrollo de aplicaciones web con Servlets, páginas JSP y Apache Tomcat, bajo el modelo
+        cliente-servidor. Además, se incorporó el uso de bases de datos con SQL Server y la conexión mediante JDBC para crear,
+        consultar, actualizar y eliminar registros. Estos conocimientos se complementaron con la arquitectura por capas, el
+        patrón DAO, las consultas preparadas y los procesos de autenticación y autorización.
+      </p>
+      
+      <p>
+        El curso busca que el estudiante aplique los principios de la programación orientada a objetos en la solución de
+        problemas y desarrolle programas en Java con una lógica clara. Se espera que pueda construir aplicaciones web que
+        procesen la información ingresada por el usuario y gestionen sus datos de forma segura. Asimismo, pretende fortalecer la
+        capacidad de organizar el código para que sea reutilizable y fácil de mantener, así como de identificar y corregir
+        errores de programación y configuración.
+      </p>
+
+      <p>
+        Durante el curso se utilizó Java JDK para compilar y ejecutar los programas, e IntelliJ IDEA para escribir, organizar y
+        depurar el código. Para el desarrollo web se emplearon Servlets y JSP, encargados de procesar las peticiones y mostrar
+        las páginas, junto con Apache Tomcat como servidor. Finalmente, SQL Server Express permitió almacenar y administrar la
+        información, mientras que JDBC hizo posible su conexión con las aplicaciones Java.
+      </p>
+    </div>
+  </section>
+
+  <section id="Sobre Mí">
+    <h2 class="section-title"><span class="dot"></span>Sobre Mí</h2>
+    
+    <div class="card">
+      <h3>Introducción</h3>
+      <p>Soy estudiante de Ingeniería de Software en la Universidad Tecnológica de Panamá. Me considero una persona decidida,
+      organizada y con iniciativa. Me gusta asumir retos, trabajar en equipo y ayudar a que las ideas se conviertan en
+      proyectos reales.</p>
+      <p style="margin-top:.8rem">En la programación me interesa crear soluciones útiles que respondan a necesidades de las personas. Mi objetivo es
+      seguir fortaleciendo mi lógica, dominar la programación orientada a objetos, el desarrollo web y las bases de datos, y
+      convertirme en un profesional capaz de construir software de calidad.</p>
+      <p style="margin-top:.8rem">Además de mis estudios, dedico una parte importante de mi tiempo al servicio pastoral en mi parroquia. Esta experiencia
+      me ha enseñado a liderar con responsabilidad, escuchar a los demás y servir con compromiso.</p>
+
+      <h3>Hobbies</h3>
+      <ul>
+        <li style="margin-left: 2rem;">Voleibol: disfruto jugarlo y soy capitán del equipo de mi pastoral juvenil. Me ayuda a despejarme y a fortalecer el
+        compañerismo.</li>
+        <li style="margin-left: 2rem;">Actividades juveniles y pastorales: me gusta organizar dinámicas y juegos que animen a otros a participar y compartir.</li>
+        <li style="margin-left: 2rem;margin-bottom: 1rem;">Aprender tecnología: me entusiasma explorar herramientas y poner en práctica nuevas ideas mediante proyectos.</li>
+      </ul>
+
+      <h3>Reflexión personal sobre el curso</h3>
+      <p>Este curso me permitió comprender que programar es mucho más que escribir código que funcione. También implica analizar
+      el problema, organizar la solución y pensar en que otras personas puedan entenderla y mejorarla.</p>
+      <p style="margin-top:.8rem">Fortalecí mis conocimientos de programación en Java y programación orientada a objetos, y comprendí la importancia de
+      conectar las aplicaciones con bases de datos. Los errores también fueron parte del aprendizaje, porque me exigieron
+      revisar con paciencia, buscar la causa y probar distintas soluciones.</p>
+      <p style="margin-top:.8rem">En el futuro planeo aplicar estos conocimientos en proyectos académicos y profesionales, cuidando las buenas prácticas y
+      la claridad del código. También quiero usar la tecnología para crear herramientas que apoyen a mi comunidad. Me llevo el
+      reto de seguir aprendiendo y de poner mis capacidades al servicio de los demás.</p>
+    </div>
+  </section>
+
+  <section id="Asignaciones">
+    <h2 class="section-title"><span class="dot"></span>Asignaciones</h2>
+
+    <div style="margin-top:2rem">
+      <h3 style="margin-bottom:.8rem">Parciales</h3>
+      <p style="color:var(--muted);margin-bottom:1.2rem">Haz clic en la tarjeta para visualizar los parciales.</p>
+      <div class="grid">
+        <div class="card pdf-card" onclick="openPdfModal('Assets/Asignaciones/Parcial 1.pdf','Parcial 1')">
+          <h3>Parcial 1</h3><p>Este primer parcial trató sobre la POO en Java, probando nuestros conocimientos en la sintáxis básica de Java y también me incitó a usa mi lógica para enteder ciertos códigos. </p><span class="tag">PDF</span>
+        </div>
+        <div class="card pdf-card" onclick="openPdfModal('Assets/Asignaciones/Parcial 2.pdf','Parcial 2')">
+          <h3>Parcial 2</h3><p>Los arreglos fueron el protagonista de este parcial, fue un poco complicado recordar la estructura general de cómo crear un arreglo, del constructor, entre otras estructuras que son muy útiles para la elaboración de arreglos en Java.</p><span class="tag">PDF</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem">
+      <h3 style="margin-bottom:.8rem">Laboratorios</h3>
+      <p style="color:var(--muted);margin-bottom:1.2rem">Haz clic en la tarjeta para visualizar los laboratorios</p>
+      <div class="grid">
+        <div class="card pdf-card" onclick="openPdfModal('Assets/Asignaciones/Laboratorios/Lab 1 - LP2.pdf','Laboratorio 1')">
+          <h3>Laboratorio 1</h3><p>En este laboratorio documentamos el proceso de descarga de JDK e Intellij IDEA. El proceso de descarga del JDK fue muy sencillo, bastó con buscar “JDK” en Google y entrar
+          en la primera dirección.</p><span class="tag">PDF</span>
+        </div>
+        <div class="card pdf-card" onclick="openPdfModal('Assets/Asignaciones/Laboratorios/Lab 2 - LP2.pdf','Laboratorio 2')">
+          <h3>Laboratorio 2</h3><p>Durante la hora de teoría se nos presentó la guia de estudio y en contenido acerca de Java
+          y la programación orientada a objetos. También se nos detalla qué haremos durante el
+          laboratorio.</p><span class="tag">PDF</span>
+        </div>
+        <div class="card pdf-card" onclick="openPdfModal('Assets/Asignaciones/Laboratorios/Lab 7 - LP2.pdf','Laboratorio 7')">
+          <h3>Laboratorio 7</h3><p>El sistema busca llevar un control confiable de cada paquete de donación, desde que se
+          arma en la bodega hasta que se confirma su llegada. Considero apropiado usar Programación Orientada a Objetos porque el problema se parece
+          mucho a la vida real. </p><span class="tag">PDF</span>
+        </div>
+        <div class="card pdf-card" onclick="openPdfModal('Assets/Asignaciones/Laboratorios/Lab 8 - LP2.pdf','Laboratorio 8')">
+          <h3>Laboratorio 8</h3><p>Investigar y documentar el proceso de descarga, instalación y configuración inicial de
+          SQL Server 2025 Express en Windows, e identificar los servicios y ajustes de
+          conectividad que deben verificarse para que una aplicación Java pueda conectarse a
+          la instancia sin errores.</p><span class="tag">PDF</span>
+        </div>
+        <div class="card pdf-card" onclick="openPdfModal('Assets/Asignaciones/Laboratorios/Lab 9 - LP2.pdf','Laboratorio 9')">
+          <h3>Laboratorio 9</h3><p>Mediante la elaboración de un glosario, logré eeconocer y explicar conceptos esenciales de la aplicación web
+          desarrollada, relacionando la interfaz, la lógica del servidor y el acceso a la base de datos.</p><span class="tag">PDF</span>
+        </div>
+        <div class="card pdf-card" onclick="openPdfModal('Assets/Asignaciones/Laboratorios/Lab 10 - LP2.pdf','Laboratorio 10')">
+          <h3>Laboratorio 10</h3><p>En este Laboratorio creamos las tablas en SSMS, dándome así nuevos conocimientos básicos sobre cómo funciona la interfaz de SSMS, y la creación de datos en el mismo.
+          </p><span class="tag">PDF</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem">
+      <h3 style="margin-bottom:.8rem">Talleres</h3>
+      <p style="color:var(--muted);margin-bottom:1.2rem">Haz clic en la tarjeta para visualizar el taller.</p>
+      <div class="grid">
+        <div class="card pdf-card" onclick="openPdfModal('Assets/Asignaciones/Laboratorios/Actividad a mano.pdf','Actividad Individual a Mano')">
+          <h3>Actividad Individual a Mano</h3><p>Este desarrollo escrito a mano me sirvió para poner en prueba mi memoria con respecto a la sintáxis de Java. Al principio me pareció algo confusa, sin embargo con mucha práctica siento que logré entenderlo y aplicarlo correctamente.</p><span class="tag">PDF</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="Materiales">
+    <h2 class="section-title"><span class="dot"></span>Materiales del Curso</h2>
+    <p style="color:var(--muted);margin-bottom:1.2rem">Haz clic en la tarjeta para visualizar el documento.</p>
+    <div class="grid">
+      <div class="card pdf-card"
+        onclick="openPdfModal('assets/contenido/Planificacion.pdf','Material 1')">
+        <h3>Planificación del Curso</h3>
+        <p>Documento de la planicficación del curso dada por el docente a principio del semestre.</p>
+        <span class="tag">PDF</span>
+      </div>
+      <div class="card pdf-card"
+        onclick="openPdfModal('assets/contenido/Conceptos basicos.pdf','Material 2')">
+        <h3>Guia de Estudio 1</h3>
+        <p>Trata sobre los conceptos básicos de POO y Java.</p>
+        <span class="tag">PDF</span>
+      </div>
+      <div class="card pdf-card"
+        onclick="openPdfModal('assets/contenido/guiaEstudio2.pdf','Material 3')">
+        <h3>Guia de Estudio 2</h3>
+        <p>En esta guia se nos da la definición, importancia, diferencias en las estructura de un proyecto en Java, qué es un main, void, variables, operaciones.</p>
+        <span class="tag">PDF</span>
+      </div>
+      <div class="card pdf-card"
+        onclick="openPdfModal('assets/contenido/guia de estudio3.pdf','Material 4')">
+        <h3>Guia de Estudio 3</h3>
+        <p>La Programación Orientada a Objetos va mucho más alla que solo las clases, o la herencia. En POO conocer cómo está estructurada una clase, conocer el tipo de variables que hay, sus diferencias, los métodos, el encapsulamiento, entre otras, son importantes para tener un mejor dominio en la programación orientada a objetos.</p>
+        <span class="tag">PDF</span>
+      </div>
+      <div class="card pdf-card"
+        onclick="openPdfModal('assets/contenido/Guia_Estudio4.pdf','Material 5')">
+        <h3>Guia de Estudio 4</h3>
+        <p>Las estructuras de control y los arreglos son importantísimas para tener un mejor orden a la hora de escribir código, permitiéndonos así tener una lógica de programación, flujo de eventos, código limpio, mejor desarrollados.</p>
+        <span class="tag">PDF</span>
+      </div>
+      <div class="card pdf-card"
+        onclick="openPdfModal('assets/contenido/Creación y Configuración de un Proyecto Web en Java.pdf','Material 6')">
+        <h3>Proyecto Final</h3>
+        <p>Este documento nos indica el paso a paso de para la creación de tablas, conexiones, base de datos, entre otras, para la elaboración de nuestro Proyecto Final.</p>
+        <span class="tag">PDF</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="Conclusión">
+    <h2 class="section-title"><span class="dot"></span>Conclusión</h2>
+    <div class="card">
+      <h3>Finalmente</h3>
+      <p>Lenguajes de Programación II fue una materia clave en mi formación como estudiante de Ingeniería de Software. Me
+      permitió fortalecer la programación orientada a objetos con Java y comprender cómo las clases, los objetos y el
+      encapsulamiento ayudan a construir soluciones más ordenadas. También avancé hacia el desarrollo de aplicaciones web y su
+      conexión con bases de datos, lo que me dio una visión más completa de cómo funciona un sistema por dentro.</p>
+      <p style="margin-top:.8rem">Más allá de las herramientas, aprendí que programar exige analizar, planificar y tener paciencia para corregir los
+      errores. Cada práctica fue una oportunidad para mejorar mi lógica y valorar la importancia de escribir código claro. Me
+      llevo una base sólida para enfrentar proyectos más complejos y el compromiso de seguir aprendiendo para crear software
+      de calidad que responda a necesidades reales.</p>
+    </div>
+  </section>
+
+
+</main>
+
+<div id="pdfModal" class="pdf-modal" onclick="closePdfModal(event)">
+  <div class="pdf-modal-content">
+    <button class="pdf-modal-close" onclick="closePdfModal()">✕</button>
+    <h3 id="pdfModalTitle"></h3>
+    <iframe id="pdfModalFrame" class="pdf-frame" src=""></iframe>
+  </div>
+</div>
+
+
+
+
+<footer>© 2026 · Gaspar Guillen · Portafolio Digital Interactivo</footer>
+<script>
+  document.body.classList.add('cover-open', 'lock-scroll');
+  function enterSite(){ document.getElementById('cover').classList.add('hide'); document.body.classList.remove('cover-open', 'lock-scroll'); window.scrollTo({top:0,behavior:'instant'}); setTimeout(()=>{document.getElementById('cover').style.display='none'},800); }
+  function goTo(sec){ document.querySelectorAll('.nav-links button').forEach(b=>b.classList.toggle('active',b.dataset.sec===sec)); if(sec==='inicio') window.scrollTo({top:0,behavior:'smooth'}); else {const el=document.getElementById(sec); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});} }
+  function openPdfModal(url,title){
+    document.getElementById('pdfModalTitle').textContent=title||'PDF';
+    const frame = document.getElementById('pdfModalFrame');
+    // En móvil: nueva pestaña (iframes no funcionan bien)
+    if(window.innerWidth <= 600){
+      window.open(url, '_blank');
+      return;
+    }
+    // En desktop: mostrar en iframe dentro del modal
+    frame.src = url;
+    document.getElementById('pdfModal').classList.add('show');
+    document.body.style.overflow='hidden';
+  }
+  function closePdfModal(e){
+    if(e && e.target && e.target.id!=='pdfModal' && !e.target.classList.contains('pdf-modal-close')) return;
+    document.getElementById('pdfModal').classList.remove('show');
+    const frame = document.getElementById('pdfModalFrame');
+    frame.src = ''; // limpiar iframe al cerrar
+    document.body.style.overflow='';
+  }
+  // Close modal with Escape key
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && document.getElementById('pdfModal').classList.contains('show')){
+      closePdfModal();
+    }
+  });
+  window.enterSite=enterSite; window.goTo=goTo; window.openPdfModal=openPdfModal; window.closePdfModal=closePdfModal;
+
+  // Resaltar botón del nav según sección visible (gradiente automático)
+  const sections = document.querySelectorAll('main section');
+  function updateActiveNav(){
+    let current = null;
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if(rect.top <= 150 && rect.bottom >= 150){ current = sec.id; }
+    });
+    if(!current && sections.length>0) current = sections[0].id;
+    document.querySelectorAll('.nav-links button').forEach(b => {
+      b.classList.toggle('active', b.dataset.sec === current);
+    });
+  }
+  window.addEventListener('scroll', updateActiveNav);
+  updateActiveNav();
+</script>
+</body>
+</html>
